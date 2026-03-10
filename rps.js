@@ -37,13 +37,14 @@ function playGame() {
     let humanScore = 0;
     let computerScore = 0;
 
-    for (let i = 0; i < 5; i++) {
-        const humanChoice = getHumanChoice();
+    const buttons = document.querySelector("#buttons");
+
+    buttons.addEventListener("click", (event) => {
+        const humanChoice = event.target.textContent;
         const computerChoice = getComputerChoice();
-
         playRound(humanChoice, computerChoice);
-    }
-
+    })
+    
     console.log(`Final score: Human ${humanScore}, Computer ${computerScore}`);
     let winner;
     if (humanScore > computerScore) {
@@ -54,6 +55,7 @@ function playGame() {
         winner = "Tie";
     }
 
+    // result message
     if (winner === "Tie") {
         console.log("Tie")
     } else {
@@ -68,24 +70,26 @@ function playGame() {
         let lowerHumanChoice = humanChoice.toLowerCase();
         let lowerComputerChoice = computerChoice.toLowerCase();
 
+        const result = document.querySelector("#result");
         if (lowerHumanChoice === lowerComputerChoice) {
-            console.log(`Tie. You chose ${lowerHumanChoice} and computer chose ${lowerComputerChoice} as well`);
+            result.textContent = `Tie. You chose ${lowerHumanChoice} and computer chose ${lowerComputerChoice} as well`;
         } else if ((lowerHumanChoice === "rock" && lowerComputerChoice === "scissors")
             || (lowerHumanChoice === "paper" && lowerComputerChoice === "rock")
             || (lowerHumanChoice === "scissors" && lowerComputerChoice === "paper")) {
-            console.log(`You win! ${lowerHumanChoice} beats ${lowerComputerChoice}`);
+            result.textContent = `You win! ${lowerHumanChoice} beats ${lowerComputerChoice}`;
             humanScore++;
         } else if ((lowerHumanChoice === "rock" && lowerComputerChoice === "paper")
             || (lowerHumanChoice === "paper" && lowerComputerChoice === "scissors")
             || (lowerHumanChoice === "scissors" && lowerComputerChoice === "rock")) {
-            console.log(`You lose. ${lowerHumanChoice} loses to ${lowerComputerChoice}`)
+            result.textContent = `You lose. ${lowerHumanChoice} loses to ${lowerComputerChoice}`;
             computerScore++;
         } else {
             // Should be impossible
             console.log("IMPOSSIBLE")
         }
 
-        console.log(`Your score: ${humanScore}, Computer score: ${computerScore}`);
+        const runningScore = document.querySelector("#running-score");
+        runningScore.textContent = `Your score: ${humanScore}, Computer score: ${computerScore}`;
     }
 }
 
