@@ -19,48 +19,38 @@ function getComputerChoice() {
 }
 
 /*
- * Get the user input with the assumption that it is either rock, paper, or scissors
- */
-function getHumanChoice() {
-    let input = prompt("Choose rock, paper, or scissors");
-    return input;
-}
-
-/*
- * Make score variables
- * Have loop that loops exactly 5 times
- *   Get the human choice and the computer choice
- *   play the round using playRound and the choices
- * Define playRound
+ * one game of rock paper scissors vs a computer. First to 5 wins
  */
 function playGame() {
     let humanScore = 0;
     let computerScore = 0;
 
     const buttons = document.querySelector("#buttons");
-
     buttons.addEventListener("click", (event) => {
         const humanChoice = event.target.textContent;
         const computerChoice = getComputerChoice();
         playRound(humanChoice, computerChoice);
-    })
-    
-    console.log(`Final score: Human ${humanScore}, Computer ${computerScore}`);
-    let winner;
-    if (humanScore > computerScore) {
-        winner = "Human";
-    } else if (computerScore > humanScore) {
-        winner = "Computer";
-    } else {
-        winner = "Tie";
-    }
 
-    // result message
-    if (winner === "Tie") {
-        console.log("Tie")
-    } else {
-        console.log(`${winner} wins`);
-    }
+        // if one of them reaches 5 points the game is over
+        if (humanScore === 5 || computerScore === 5) {
+            let winner;
+            if (humanScore > computerScore) {
+                winner = "Human";
+            } else if (computerScore > humanScore) {
+                winner = "Computer";
+            } else {
+                console.log("IMPOSSIBLE")
+            }
+
+            // result message
+            const result = document.querySelector("#result");
+            const finalResult = document.createElement("p");
+            finalResult.textContent = `${winner} wins`;
+            result.after(finalResult);
+
+            buttons.remove();
+        }
+    })
 
     /*
     * Play one round of rock, paper, scissors by outputing a message indicating win, lose,
@@ -72,16 +62,16 @@ function playGame() {
 
         const result = document.querySelector("#result");
         if (lowerHumanChoice === lowerComputerChoice) {
-            result.textContent = `Tie. You chose ${lowerHumanChoice} and computer chose ${lowerComputerChoice} as well`;
+            result.textContent = `Tie. You chose ${lowerHumanChoice}. Computer chose ${lowerComputerChoice}`;
         } else if ((lowerHumanChoice === "rock" && lowerComputerChoice === "scissors")
             || (lowerHumanChoice === "paper" && lowerComputerChoice === "rock")
             || (lowerHumanChoice === "scissors" && lowerComputerChoice === "paper")) {
-            result.textContent = `You win! ${lowerHumanChoice} beats ${lowerComputerChoice}`;
+            result.textContent = `You win! You chose ${lowerHumanChoice}. Computer chose ${lowerComputerChoice}`;
             humanScore++;
         } else if ((lowerHumanChoice === "rock" && lowerComputerChoice === "paper")
             || (lowerHumanChoice === "paper" && lowerComputerChoice === "scissors")
             || (lowerHumanChoice === "scissors" && lowerComputerChoice === "rock")) {
-            result.textContent = `You lose. ${lowerHumanChoice} loses to ${lowerComputerChoice}`;
+            result.textContent = `You lose. You chose ${lowerHumanChoice}. Computer chose ${lowerComputerChoice}`;
             computerScore++;
         } else {
             // Should be impossible
@@ -89,7 +79,7 @@ function playGame() {
         }
 
         const runningScore = document.querySelector("#running-score");
-        runningScore.textContent = `Your score: ${humanScore}, Computer score: ${computerScore}`;
+        runningScore.textContent = `Human: ${humanScore}, Computer: ${computerScore}`;
     }
 }
 
